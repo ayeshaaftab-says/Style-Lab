@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clock the Fit | Style Lab</title>
+
+  <!-- Small hanger icon shown on the browser tab -->
+  <link rel="icon" href="images/hanger.svg">
+
+  <!-- The two fonts (Playfair Display and Poppins) come from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <!-- One stylesheet shared by all six pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== TOP BAR: hanger icon + name, and the menu with all six pages ===== -->
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="images/hanger.svg" alt="">STYLE LAB</a>
+      <button id="menuBtn" type="button">Menu</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fit-theory.html">Fit Theory</a></li>
+          <li><a href="style-profile.html">Style Profile</a></li>
+          <li><a href="clock-the-fit.html" class="on">Clock the Fit</a></li>
+          <li><a href="exclusive-styles.html">Exclusive Styles</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <h1>Clock the Fit</h1>
+        <p class="lead">Fifteen ready-made looks for every occasion. Filter them and save the ones you love.</p>
+
+        <!-- The empty boxes below are filled in by script.js -->
+        <div id="filters" class="row"></div>     <!-- filter buttons: All / Casual / Formal / Desi -->
+        <p id="count" class="info"></p>          <!-- "Showing 15 of 15 looks" -->
+        <div id="gallery" class="mas"></div>     <!-- the look cards -->
+
+        <div class="nextrow"><a class="btn" href="exclusive-styles.html">Explore Exclusive Styles</a></div>
+        <p class="credit">Outfit photos are collected style inspiration. Credit for each image belongs to its original creator.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="wrap">
+      <span>&copy; Style Lab. A university web project.</span>
+      <span>Frontend demonstration. No data leaves your device.</span>
+    </div>
+  </footer>
+
+  <!-- One JavaScript file shared by all pages -->
+  <script src="script.js"></script>
+</body>
+</html>

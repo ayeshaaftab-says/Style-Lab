@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exclusive Styles | Style Lab</title>
+
+  <!-- Small hanger icon shown on the browser tab -->
+  <link rel="icon" href="images/hanger.svg">
+
+  <!-- The two fonts (Playfair Display and Poppins) come from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <!-- One stylesheet shared by all six pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== TOP BAR: hanger icon + name, and the menu with all six pages ===== -->
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="images/hanger.svg" alt="">STYLE LAB</a>
+      <button id="menuBtn" type="button">Menu</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fit-theory.html">Fit Theory</a></li>
+          <li><a href="style-profile.html">Style Profile</a></li>
+          <li><a href="clock-the-fit.html">Clock the Fit</a></li>
+          <li><a href="exclusive-styles.html" class="on">Exclusive Styles</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Top banner with the Unlock button ===== -->
+    <section class="hero small ex">
+      <div class="wrap">
+        <h1>Exclusive Styles</h1>
+        <p>Members-only looks and styling tools, made for people who love getting dressed.</p>
+        <button class="btn gold unlock-btn" type="button">Unlock Premium</button>
+      </div>
+    </section>
+
+    <!-- ===== Six locked looks (the cards are made by script.js) ===== -->
+    <section>
+      <div class="wrap">
+        <h2>Exclusive Wardrobe</h2>
+        <p class="lead">Six looks from our private collection.</p>
+        <div id="luxe" class="grid g3"></div>
+      </div>
+    </section>
+
+    <!-- ===== Four locked features ===== -->
+    <section class="alt">
+      <div class="wrap">
+        <h2>Premium Styling Features</h2>
+        <div class="grid g4">
+          <div class="card">
+            <span class="state">Locked</span>
+            <h3>Wardrobe Planner</h3>
+            <p>Plan a week of outfits from the looks you save.</p>
+          </div>
+          <div class="card">
+            <span class="state">Locked</span>
+            <h3>Seasonal Palettes</h3>
+            <p>Colour palettes chosen for each season.</p>
+          </div>
+          <div class="card">
+            <span class="state">Locked</span>
+            <h3>Event Lookbooks</h3>
+            <p>Complete looks for weddings, Eid and parties.</p>
+          </div>
+          <div class="card">
+            <span class="state">Locked</span>
+            <h3>Stylist Notes</h3>
+            <p>Short written notes explaining why a look works.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Second Unlock button ===== -->
+    <section>
+      <div class="wrap">
+        <div class="panel">
+          <h2>Style Lab Premium</h2>
+          <p>Premium is locked. Unlock it to see every look and styling note.</p>
+          <button class="btn gold unlock-btn" type="button">Unlock Premium</button>
+          <p style="margin-top:14px;font-size:.85rem">Frontend demonstration only. We never ask for payment or card details.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Message box (hidden until an Unlock button is clicked) ===== -->
+    <div id="modal" class="modal" hidden>
+      <div class="modal-box">
+        <h2>Premium is locked</h2>
+        <p>Add your payment method to unlock Premium, or go back.</p>
+        <p class="small">This is a frontend demonstration. No payment is taken and no card details are asked for, so Premium stays locked.</p>
+        <button id="mCancel" class="btn ghost" type="button">Cancel</button>
+        <a class="btn" href="clock-the-fit.html">Back to Clock the Fit</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="wrap">
+      <span>&copy; Style Lab. A university web project.</span>
+      <span>Frontend demonstration. No data leaves your device.</span>
+    </div>
+  </footer>
+
+  <!-- One JavaScript file shared by all pages -->
+  <script src="script.js"></script>
+</body>
+</html>
