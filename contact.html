@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &amp; Feedback | Style Lab</title>
+
+  <!-- Small hanger icon shown on the browser tab -->
+  <link rel="icon" href="images/hanger.svg">
+
+  <!-- The two fonts (Playfair Display and Poppins) come from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <!-- One stylesheet shared by all six pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== TOP BAR: hanger icon + name, and the menu with all six pages ===== -->
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="images/hanger.svg" alt="">STYLE LAB</a>
+      <button id="menuBtn" type="button">Menu</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fit-theory.html">Fit Theory</a></li>
+          <li><a href="style-profile.html">Style Profile</a></li>
+          <li><a href="clock-the-fit.html">Clock the Fit</a></li>
+          <li><a href="exclusive-styles.html">Exclusive Styles</a></li>
+          <li><a href="contact.html" class="on">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <h1>Contact &amp; Feedback</h1>
+        <p class="lead">Tell us what you think of Style Lab. Every message helps us improve.</p>
+
+        <div class="grid g2" style="align-items:start">
+
+          <!-- LEFT: the feedback form (checked by script.js) -->
+          <div class="card">
+            <form id="f" novalidate>
+              <label for="name">Name</label>
+              <input type="text" id="name">
+              <p class="err" id="e1"></p>
+
+              <label for="email">Email</label>
+              <input type="email" id="email">
+              <p class="err" id="e2"></p>
+
+              <label for="msg">Feedback message</label>
+              <textarea id="msg" rows="5"></textarea>
+              <p class="err" id="e3"></p>
+
+              <!-- Rating 1 to 5 (radio buttons: only one can be chosen) -->
+              <fieldset style="border:0;padding:0;margin:0">
+                <legend style="font-weight:500;font-size:.9rem">Rating (1 is low, 5 is great)</legend>
+                <div class="stars">
+            <label><input type="radio" name="rate" value="1"><span>1</span></label>
+            <label><input type="radio" name="rate" value="2"><span>2</span></label>
+            <label><input type="radio" name="rate" value="3"><span>3</span></label>
+            <label><input type="radio" name="rate" value="4"><span>4</span></label>
+            <label><input type="radio" name="rate" value="5"><span>5</span></label>
+                </div>
+              </fieldset>
+              <p class="err" id="e4"></p>
+
+              <button class="btn" type="submit">Submit feedback</button>
+            </form>
+
+            <!-- Thank-you message (hidden until the form is sent correctly) -->
+            <div id="thanks" class="thanks" style="display:none">
+              <h2>Thank you, <span id="tname"></span>!</h2>
+              <p>Your feedback has been received. We read every message.</p>
+              <button id="again" class="btn ghost" type="button">Send another message</button>
+            </div>
+          </div>
+
+          <!-- RIGHT: social media links -->
+          <div class="card">
+            <h3>Follow Style Lab</h3>
+            <p>Find styling ideas and updates on our social pages.</p>
+            <div class="social">
+          <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/" target="_blank" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>
+          </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="wrap">
+      <span>&copy; Style Lab. A university web project.</span>
+      <span>Frontend demonstration. No data leaves your device.</span>
+    </div>
+  </footer>
+
+  <!-- One JavaScript file shared by all pages -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fit Theory | Style Lab</title>
+
+  <!-- Small hanger icon shown on the browser tab -->
+  <link rel="icon" href="images/hanger.svg">
+
+  <!-- The two fonts (Playfair Display and Poppins) come from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <!-- One stylesheet shared by all six pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== TOP BAR: hanger icon + name, and the menu with all six pages ===== -->
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="images/hanger.svg" alt="">STYLE LAB</a>
+      <button id="menuBtn" type="button">Menu</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fit-theory.html" class="on">Fit Theory</a></li>
+          <li><a href="style-profile.html">Style Profile</a></li>
+          <li><a href="clock-the-fit.html">Clock the Fit</a></li>
+          <li><a href="exclusive-styles.html">Exclusive Styles</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Title ===== -->
+    <section>
+      <div class="wrap">
+        <h1>Fit Theory</h1>
+        <p class="lead">Colour is the quickest way to change how an outfit feels. Start with the mood you want, then learn how to match it.</p>
+      </div>
+    </section>
+
+    <!-- ===== 8 colour moods (each card is one colour) ===== -->
+    <section class="alt">
+      <div class="wrap">
+        <h2>What Do You Want to Feel Today?</h2>
+        <div class="grid g4">
+        <div class="card">
+          <div class="sw" style="background:#FFFFFF"></div>
+          <h3>White</h3>
+          <p class="mood">Peace</p>
+          <p>Clean, quiet and fresh.</p>
+        </div>
+        <div class="card">
+          <div class="sw" style="background:#1E1C1F"></div>
+          <h3>Black</h3>
+          <p class="mood">Confidence</p>
+          <p>Sharp, bold and in control.</p>
+        </div>
+        <div class="card">
+          <div class="sw" style="background:#4A78B5"></div>
+          <h3>Blue</h3>
+          <p class="mood">Calm</p>
+          <p>Steady and easy to trust.</p>
+        </div>
+        <div class="card">
+          <div class="sw" style="background:#B8312F"></div>
+          <h3>Red</h3>
+          <p class="mood">Energy</p>
+          <p>Warm, loud and hard to miss.</p>
+        </div>
+        <div class="card">
+          <div class="sw" style="background:#4C7A5A"></div>
+          <h3>Green</h3>
+          <p class="mood">Balance</p>
+          <p>Natural and grounded.</p>
+        </div>
+        <div class="card">
+          <div class="sw" style="background:#E3A1B5"></div>
+          <h3>Pink</h3>
+          <p class="mood">Playful</p>
+          <p>Soft, friendly and light-hearted.</p>
+        </div>
+        <div class="card">
+          <div class="sw" style="background:#7A4A2E"></div>
+          <h3>Brown</h3>
+          <p class="mood">Comfort</p>
+          <p>Earthy, cosy and reliable.</p>
+        </div>
+        <div class="card">
+          <div class="sw" style="background:#7A4E9A"></div>
+          <h3>Purple</h3>
+          <p class="mood">Creativity</p>
+          <p>Imaginative and a little daring.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Gold, silver and rose gold ===== -->
+    <section>
+      <div class="wrap">
+        <h2>Accessory Tones</h2>
+        <p class="lead">Pick the metal that flatters the colours you wear most.</p>
+        <div class="editorial">
+
+          <!-- left side: the colour chart -->
+          <figure>
+            <img src="images/fit-theory/gold-vs-silver-colour-chart.jpg" alt="Chart comparing warm colours that suit gold jewellery with cool colours that suit silver jewellery">
+            <figcaption>Gold suits warm colours. Silver suits cool colours.</figcaption>
+          </figure>
+
+          <!-- right side: three metal cards -->
+          <div>
+            <div class="card tone">
+              <img src="images/fit-theory/texture-gold.jpg" alt="Gold metal texture">
+              <div>
+                <h3>Gold</h3>
+                <p>Warm tones: cream, brown, olive, burgundy and red.</p>
+              </div>
+            </div>
+            <div class="card tone">
+              <img src="images/fit-theory/texture-silver.jpg" alt="Brushed silver metal texture">
+              <div>
+                <h3>Silver</h3>
+                <p>Cool tones: blue, grey, black, white and purple.</p>
+              </div>
+            </div>
+            <div class="card tone">
+              <img src="images/fit-theory/texture-rose-gold.jpg" alt="Rose gold metal texture">
+              <div>
+                <h3>Rose Gold</h3>
+                <p>Soft tones: pink, beige, mauve, navy and ivory.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Four colour-matching tips ===== -->
+    <section class="alt">
+      <div class="wrap">
+        <h2>How to Match Colors in an Outfit</h2>
+        <div class="grid g2">
+
+          <!-- Tip 1: 60-30-10 rule (the coloured bar is made of 3 spans with widths 60%, 30%, 10%) -->
+          <div class="card wide">
+            <h3>The 60-30-10 Rule</h3>
+            <p>Use one main colour for about 60% of the outfit, a second for 30% and a bold accent for the last 10%.</p>
+            <div class="bar3">
+              <span style="width:60%;background:#1F2D52"></span>
+              <span style="width:30%;background:#fff"></span>
+              <span style="width:10%;background:#B8312F"></span>
+            </div>
+            <p>Example: navy trousers, white shirt, red belt.</p>
+            <div class="tipimgs">
+              <img src="images/fit-theory/rule-60-30-10-suit.png" alt="Sketch of a suit showing 60 percent suit, 30 percent shirt and 10 percent tie">
+              <img src="images/fit-theory/outfit-layout.png" alt="Outfit layout showing a cream coat at 60 percent, navy shirt at 30 percent and yellow bag and loafers at 10 percent">
+            </div>
+          </div>
+
+          <!-- Tip 2 -->
+          <div class="card">
+            <h3>Neutral Base</h3>
+            <p>Start with black, white, beige or grey, then add a single colour you love.</p>
+            <div class="chips">
+              <span class="chip" style="background:#D8C3A5"></span>
+              <span class="chip" style="background:#4C7A5A"></span>
+            </div>
+            <p>Example: beige trousers with a green top.</p>
+          </div>
+
+          <!-- Tip 3 -->
+          <div class="card">
+            <h3>Shoes &amp; Accessories</h3>
+            <p>Match shoes with your belt or bag and keep metals, such as watches and jewellery, in one tone.</p>
+            <div class="chips">
+              <span class="chip" style="background:#7A4A2E"></span>
+              <span class="chip" style="background:#7A4A2E"></span>
+            </div>
+            <p>Example: brown loafers with a brown belt.</p>
+          </div>
+
+          <!-- Tip 4 -->
+          <div class="card wide">
+            <h3>Outerwear</h3>
+            <p>Choose a jacket or coat from the colours you already wear so it works with everything.</p>
+            <div class="chips">
+              <span class="chip" style="background:#1E1C1F"></span>
+              <span class="chip" style="background:#4A78B5"></span>
+              <span class="chip" style="background:#FFFFFF"></span>
+            </div>
+            <p>Example: a black coat over blue and white.</p>
+          </div>
+        </div>
+
+        <div class="nextrow"><a class="btn" href="style-profile.html">Next: build your Style Profile</a></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="wrap">
+      <span>&copy; Style Lab. A university web project.</span>
+      <span>Frontend demonstration. No data leaves your device.</span>
+    </div>
+  </footer>
+
+  <!-- One JavaScript file shared by all pages -->
+  <script src="script.js"></script>
+</body>
+</html>
