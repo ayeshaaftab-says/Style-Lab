@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style Profile | Style Lab</title>
+
+  <!-- Small hanger icon shown on the browser tab -->
+  <link rel="icon" href="images/hanger.svg">
+
+  <!-- The two fonts (Playfair Display and Poppins) come from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <!-- One stylesheet shared by all six pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== TOP BAR: hanger icon + name, and the menu with all six pages ===== -->
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="images/hanger.svg" alt="">STYLE LAB</a>
+      <button id="menuBtn" type="button">Menu</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fit-theory.html">Fit Theory</a></li>
+          <li><a href="style-profile.html" class="on">Style Profile</a></li>
+          <li><a href="clock-the-fit.html">Clock the Fit</a></li>
+          <li><a href="exclusive-styles.html">Exclusive Styles</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <h1>Style Profile</h1>
+        <p class="lead">Choose who you are styling, pick your clothes and colours, and see the colours you chose. Your choices are saved on this device.</p>
+
+        <div class="split">
+
+          <!-- LEFT SIDE: the choices. The empty boxes below are filled in by script.js -->
+          <div>
+            <h3>1. Who are you styling?</h3>
+            <div id="cols" class="row"></div>        <!-- Women / Men / Kids buttons -->
+
+            <h3>2. Build the outfit</h3>
+            <div id="tabs" class="row"></div>        <!-- Tops / Bottoms / Shoes / Accessories buttons -->
+
+            <div class="card">
+              <h3>Choose an item</h3>
+              <div id="tiles" class="tiles"></div>   <!-- clothing drawings -->
+
+              <h3 style="margin-top:22px">Choose a colour: <span id="cname"></span></h3>
+              <div id="dots" class="dots"></div>     <!-- 14 colour circles -->
+            </div>
+          </div>
+
+          <!-- RIGHT SIDE: the preview of the chosen colours -->
+          <div class="sticky">
+            <h3>Your selected colours</h3>
+            <div id="preview" class="pgrid"></div>
+            <a class="btn" href="clock-the-fit.html">Continue to Clock the Fit</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="wrap">
+      <span>&copy; Style Lab. A university web project.</span>
+      <span>Frontend demonstration. No data leaves your device.</span>
+    </div>
+  </footer>
+
+  <!-- One JavaScript file shared by all pages -->
+  <script src="script.js"></script>
+</body>
+</html>

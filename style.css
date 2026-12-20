@@ -1,0 +1,981 @@
+/* =====================================================
+   STYLE LAB - one stylesheet shared by all six pages
+   =====================================================
+   How to read this file:
+   - A rule looks like:  selector { property: value; }
+   - "." in front of a name means a class  (.card -> class="card")
+   - "#" in front of a name means an id    (#menuBtn -> id="menuBtn")
+   - The file goes from the top of the page to the bottom.
+*/
+
+
+/* ---------- 1. COLOURS (CSS variables) ----------
+   We write each colour once here and reuse it with var(--name).
+   To change a colour of the whole site, change it only here. */
+:root {
+  --burgundy: #351C2B;    /* main dark colour */
+  --beige: #E9DFD5;       /* light section background */
+  --ivory: #F8F5F0;      /* page background */
+  --charcoal: #252326;    /* normal text */
+  --rose: #A47780;        /* focus outline and mood words */
+  --champagne: #B49A79;   /* gold accent */
+  --muted: #5E565B;       /* grey text */
+}
+
+
+/* ---------- 2. BASIC RULES FOR EVERYTHING ---------- */
+
+/* box-sizing: padding and border stay INSIDE the width we set */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Poppins, Arial, sans-serif;
+  background: var(--ivory);
+  color: var(--charcoal);
+  line-height: 1.65;
+}
+
+/* All headings use the Playfair Display font */
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  line-height: 1.2;
+  margin: 0 0 0.5em 0;
+  color: var(--burgundy);
+}
+
+/* clamp(smallest, preferred, biggest) makes the size change with the screen width */
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); }
+h3 { font-size: 1.15rem; }
+
+p {
+  margin: 0 0 1em 0;
+}
+
+a {
+  color: inherit;
+}
+
+/* Images never become wider than their box */
+img {
+  max-width: 100%;
+}
+
+/* .wrap keeps the content in the middle with a maximum width */
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* The outline you see when you move around the page with the Tab key */
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 3. HEADER AND MENU ---------- */
+
+header {
+  background: var(--burgundy);
+  color: var(--ivory);
+  position: relative;
+}
+
+/* On the Home page the header floats on top of the big picture */
+header.over {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: none;
+  z-index: 5;
+}
+
+/* .bar puts the brand on the left and the menu on the right (flexbox) */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+/* The brand = hanger icon + the words STYLE LAB.
+   font: weight size family (this shorthand writes three properties in one line) */
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-decoration: none;
+  font: 700 1.1rem 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.2em;
+}
+
+.brand img {
+  width: 38px;
+  height: 38px;
+}
+
+/* The menu links sit in a row */
+nav ul {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+
+/* Hovered link and the link of the page you are on (class "on") get a gold line */
+nav a:hover,
+nav a.on {
+  border-color: var(--champagne);
+  color: var(--champagne);
+}
+
+/* The Menu button is hidden on big screens (it is shown in section 14, for phones) */
+#menuBtn {
+  display: none;
+  background: none;
+  border: 1px solid var(--champagne);
+  color: var(--ivory);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+
+/* ---------- 4. BUTTONS ---------- */
+
+.btn {
+  display: inline-block;
+  background: var(--burgundy);
+  color: var(--ivory);
+  border: 2px solid var(--burgundy);
+  padding: 12px 28px;
+  border-radius: 999px;            /* very big radius = pill shape */
+  font: 600 0.95rem Poppins, Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--champagne);
+  border-color: var(--champagne);
+  color: var(--charcoal);
+}
+
+/* Gold button */
+.btn.gold {
+  background: var(--champagne);
+  border-color: var(--champagne);
+  color: var(--burgundy);
+}
+
+.btn.gold:hover {
+  background: var(--ivory);
+  border-color: var(--ivory);
+}
+
+/* Outline button (no fill) */
+.btn.ghost {
+  background: none;
+  color: var(--burgundy);
+}
+
+.btn.ghost:hover {
+  background: var(--burgundy);
+  color: var(--ivory);
+  border-color: var(--burgundy);
+}
+
+/* Small round buttons used for filters and choices; class "on" = selected */
+.pill {
+  border: 1.5px solid var(--burgundy);
+  background: #fff;
+  color: var(--burgundy);
+  border-radius: 999px;
+  padding: 7px 18px;
+  font: 500 0.85rem Poppins, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.pill:hover {
+  background: var(--beige);
+}
+
+.pill.on {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+
+
+/* ---------- 5. HOME PAGE (hero) ---------- */
+
+/* The hero fills the whole screen. The background has 2 layers:
+   a dark gradient on top of plain burgundy.
+   (The Home page replaces this background with its own photo, see the Home section below.) */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;             /* centre the content */
+  text-align: center;
+  color: var(--ivory);
+  padding: 100px 0 60px 0;
+  background:
+    linear-gradient(rgba(53, 28, 43, 0.25), rgba(53, 28, 43, 0.7)),
+    var(--burgundy);
+}
+
+.hero h1 {
+  color: var(--ivory);
+}
+
+.hero p {
+  font-size: 1.15rem;
+  max-width: 520px;
+  margin: 0 auto 1.6em auto;
+}
+
+/* The big hanger icon above the heading */
+.hero img.big {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 18px;
+}
+
+.hero .tagline {
+  font: italic 600 clamp(1.15rem, 2.6vw, 1.6rem) 'Playfair Display', Georgia, serif;
+  color: #EBD9BE;
+  margin: 0 auto 0.5em auto;
+  max-width: 640px;
+}
+
+/* ----- Home page version of the hero -----
+   The photo fills the whole screen (16:9 on a desktop) and is shown exactly as it is:
+   no gradient and no fade. The text sits on the empty wall at the left, with no box behind it. */
+.hero.home {
+  display: block;
+  min-height: 560px;
+  height: 100vh;
+  padding: 0;
+  text-align: left;
+  background: var(--burgundy);
+}
+
+/* The photo box stretches over the whole hero.
+   "cover" fills the screen; "center 15%" keeps the Style Lab title at the top in view. */
+.home-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url(images/home-bg.jpg) center 15% / cover no-repeat;
+}
+
+/* The text sits on the empty wall at the left, in the middle of the screen height.
+   No box behind it. A soft shadow keeps the white words readable on the photo. */
+.home-text {
+  position: absolute;
+  left: clamp(20px, 4vw, 72px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  max-width: 470px;
+  text-shadow: 0 2px 14px rgba(37, 35, 38, 0.75), 0 1px 3px rgba(37, 35, 38, 0.6);
+}
+
+.hero.home h1 {
+  font-size: clamp(1.9rem, 2.8vw, 2.7rem);
+  margin-bottom: 0.2em;
+}
+
+.hero.home p {
+  font-size: 0.95rem;
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 1em;
+}
+
+.hero.home .tagline {
+  font-size: 1.2rem;
+  color: var(--ivory);
+  margin-bottom: 1.2em;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* The button keeps its own plain look (no text shadow) */
+.home-text .btn {
+  text-shadow: none;
+}
+
+/* A soft shadow lets the white menu words be read on top of the photo */
+header.over .brand,
+header.over nav a {
+  text-shadow: 0 1px 8px rgba(37, 35, 38, 0.7);
+}
+
+/* Smaller banner used on the Exclusive Styles page */
+.hero.small {
+  min-height: 380px;
+  padding: 110px 0 50px 0;
+}
+
+.hero.ex {
+  background:
+    linear-gradient(rgba(37, 35, 38, 0.45), rgba(53, 28, 43, 0.9)),
+    var(--burgundy);
+}
+
+
+/* ---------- 6. SECTIONS, GRIDS AND CARDS (used on many pages) ---------- */
+
+section {
+  padding: 56px 0;
+}
+
+/* Sections with class "alt" have a beige background */
+.alt {
+  background: var(--beige);
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 640px;
+}
+
+/* Grid = boxes in columns. repeat(4, 1fr) means 4 equal columns */
+.grid {
+  display: grid;
+  gap: 20px;
+}
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+
+/* A white card with a soft shadow */
+.card {
+  background: #fff;
+  border: 1px solid rgba(53, 28, 43, 0.15);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(53, 28, 43, 0.07);
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Colour box on the Fit Theory cards */
+.sw {
+  height: 64px;
+  border-radius: 10px;
+  border: 1px solid rgba(37, 35, 38, 0.25);
+  margin-bottom: 14px;
+}
+
+/* The mood word (Peace, Confidence ...) */
+.mood {
+  font: italic 600 1.1rem 'Playfair Display', Georgia, serif;
+  color: var(--rose);
+  margin: 0 0 0.3em 0;
+}
+
+/* Small round colour circles */
+.chips {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.chip {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(37, 35, 38, 0.3);
+}
+
+/* The 60-30-10 colour bar */
+.bar3 {
+  display: flex;
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 10px 0;
+  border: 1px solid rgba(37, 35, 38, 0.2);
+}
+
+.nextrow {
+  text-align: right;
+  margin-top: 32px;
+}
+
+/* A card that is as wide as the whole grid */
+.wide {
+  grid-column: 1 / -1;
+}
+
+
+/* ---------- 7. FIT THEORY PAGE ---------- */
+
+/* Chart on the left, metal cards on the right */
+.editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.editorial figure {
+  margin: 0;
+}
+
+.editorial figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(53, 28, 43, 0.15);
+}
+
+figcaption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* Gold / Silver / Rose Gold card: picture on the left, text on the right */
+.tone {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.tone img {
+  width: 104px;
+  height: 104px;
+  object-fit: cover;            /* fill the square without stretching the picture */
+  border-radius: 12px;
+  flex: none;
+}
+
+.tone h3 {
+  margin-bottom: 0.2em;
+}
+
+/* The two pictures under the 60-30-10 rule */
+.tipimgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.tipimgs img {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;          /* show the whole picture */
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid rgba(53, 28, 43, 0.15);
+}
+
+
+/* ---------- 8. STYLE PROFILE PAGE ---------- */
+
+/* Choices on the left, preview on the right */
+.split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 8px 0 22px 0;
+}
+
+/* Clothing buttons (drawing + name) */
+.tiles {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tile {
+  width: 104px;
+  border: 1.5px solid rgba(53, 28, 43, 0.3);
+  background: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 8px;
+  font: 500 0.75rem Poppins, Arial, sans-serif;
+  color: var(--charcoal);
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 76px;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+.tile.on {
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 2px var(--burgundy);
+}
+
+/* The 14 colour circles */
+.dots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  max-width: 420px;
+}
+
+.dot {
+  aspect-ratio: 1;               /* height = width, so it is a perfect circle */
+  border-radius: 50%;
+  border: 2px solid rgba(37, 35, 38, 0.3);
+  cursor: pointer;
+  padding: 0;
+}
+
+.dot.on {
+  outline: 3px solid var(--rose);
+  outline-offset: 2px;
+}
+
+/* The preview stays visible while you scroll */
+.sticky {
+  position: sticky;
+  top: 20px;
+}
+
+/* Preview: 2 boxes per row */
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+/* Each preview box gets the chosen colour as its background (set by script.js).
+   mix-blend-mode: multiply makes the white part of the black-and-white drawing
+   take the colour of the box, while the black lines stay black. */
+.pbox {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 1px solid rgba(37, 35, 38, 0.25);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.pbox img {
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* For dark colours the black lines would disappear, so we turn them white */
+.pbox.dark img {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+.pcap {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 6px 0 0 0;
+  text-align: center;
+}
+
+
+/* ---------- 9. CLOCK THE FIT PAGE ---------- */
+
+.info {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 14px 0;
+}
+
+/* The gallery uses CSS columns: 4 columns, each at least 220px wide */
+.mas {
+  columns: 4 220px;
+  column-gap: 18px;
+  margin-top: 22px;
+}
+
+.mas .card {
+  break-inside: avoid;           /* never cut a card between two columns */
+  margin-bottom: 18px;
+  padding: 12px;
+}
+
+.mas img.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+/* Small label: Casual / Formal / Desi & Traditional */
+.badge {
+  display: inline-block;
+  background: var(--burgundy);
+  color: var(--ivory);
+  font-size: 0.72rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.mas h3 {
+  margin-bottom: 0.2em;
+}
+
+.mas .card p {
+  font-size: 0.82rem;
+  margin-bottom: 0.3em;
+}
+
+.mas .btn {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+}
+
+.credit {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 28px;
+}
+
+
+/* ---------- 10. EXCLUSIVE STYLES PAGE ---------- */
+
+/* Picture box: 3 wide x 4 tall. Burgundy shows if a picture is missing. */
+.imgwrap {
+  position: relative;
+  margin-bottom: 12px;
+  aspect-ratio: 3 / 4;
+  background: var(--burgundy);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* The pictures are shown clearly (no blur) */
+.imgwrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A very light layer on top of the picture, with the lock icon in the middle.
+   The shadow keeps the white lock readable on bright pictures. */
+.lock {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  background: rgba(53, 28, 43, 0.12);
+  color: var(--ivory);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.lock svg {
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.7));
+}
+
+/* Dark box with the second Unlock button */
+.panel {
+  background: var(--burgundy);
+  color: var(--ivory);
+  border-radius: 14px;
+  padding: 26px;
+  text-align: center;
+}
+
+.panel h2 {
+  color: var(--ivory);
+}
+
+.panel p {
+  color: var(--beige);
+}
+
+/* The small "Locked" label */
+.state {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  background: var(--champagne);
+  border-radius: 999px;
+  padding: 2px 12px;
+  margin-bottom: 8px;
+}
+
+/* The message box: a dark layer over the whole screen with a white box in the middle */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(37, 35, 38, 0.75);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+/* The HTML word "hidden" must really hide the box (display: grid above would override it) */
+.modal[hidden] {
+  display: none;
+}
+
+.modal-box {
+  background: var(--ivory);
+  border-radius: 16px;
+  padding: 28px;
+  max-width: 440px;
+  text-align: center;
+}
+
+.modal-box p {
+  color: var(--muted);
+}
+
+.modal-box .small {
+  font-size: 0.85rem;
+}
+
+
+/* ---------- 11. CONTACT PAGE ---------- */
+
+label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+input[type=text],
+input[type=email],
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid rgba(53, 28, 43, 0.4);
+  border-radius: 8px;
+  font: inherit;                 /* use the same font as the page */
+  background: #fff;
+}
+
+/* Red error text under each field */
+.err {
+  color: #9B2C2C;
+  font-size: 0.85rem;
+  min-height: 1.4em;
+  margin: 2px 0 8px 0;
+}
+
+/* Rating circles 1 to 5. The real radio button is invisible; the number (span) is what we see. */
+.stars {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.stars label {
+  margin: 0;
+  position: relative;
+  cursor: pointer;
+}
+
+.stars input {
+  position: absolute;
+  opacity: 0;
+}
+
+.stars span {
+  display: block;
+  width: 44px;
+  height: 44px;
+  line-height: 41px;
+  text-align: center;
+  border: 1.5px solid var(--burgundy);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+/* "+" means: the span right after the radio button, when that button is checked */
+.stars input:checked + span {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+
+.stars input:focus-visible + span {
+  outline: 3px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.thanks {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.social {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.social a {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  color: var(--ivory);
+  display: grid;
+  place-items: center;
+}
+
+.social a:hover {
+  background: var(--champagne);
+  color: var(--burgundy);
+}
+
+.social svg {
+  width: 22px;
+  height: 22px;
+}
+
+
+/* ---------- 12. FOOTER ---------- */
+
+footer {
+  background: var(--burgundy);
+  color: var(--beige);
+  font-size: 0.85rem;
+  padding: 22px 0;
+}
+
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+
+/* ---------- 13. TABLET (screens up to 900px wide) ---------- */
+@media (max-width: 900px) {
+  .g4, .g3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .split, .editorial {
+    grid-template-columns: 1fr;       /* one column */
+  }
+  .sticky {
+    position: static;
+  }
+
+  /* Home page on tablet and phone: the whole 16:9 photo is shown on top (nothing is cut off)
+     and the text card sits underneath it on burgundy */
+  header.over {
+    position: relative;
+    background: var(--burgundy);
+  }
+  .hero.home {
+    height: auto;
+    min-height: 0;
+  }
+  .home-photo {
+    position: static;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-position: center;
+  }
+  .home-text {
+    position: static;
+    transform: none;
+    max-width: none;
+    padding: 28px 24px 36px 24px;
+    text-shadow: none;
+  }
+}
+
+
+/* ---------- 14. PHONE (screens up to 700px wide) ---------- */
+@media (max-width: 700px) {
+  /* show the Menu button, and hide the menu until the button is pressed */
+  #menuBtn {
+    display: block;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 76px;
+    background: var(--burgundy);
+    padding: 10px 24px 18px 24px;
+    z-index: 10;
+  }
+  /* script.js adds the class "open" when the Menu button is pressed */
+  nav.open {
+    display: block;
+  }
+  nav ul {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .g4, .g3, .g2 {
+    grid-template-columns: 1fr;
+  }
+  .nextrow {
+    text-align: center;
+  }
+  .tipimgs {
+    grid-template-columns: 1fr;
+  }
+  .dots {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
